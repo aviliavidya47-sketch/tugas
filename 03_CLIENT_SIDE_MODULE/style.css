@@ -1,0 +1,461 @@
+body {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+ }
+  
+#map-container {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+    
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    object-fit: cover;
+  }
+  
+  svg:active {
+    cursor: grabbing;
+  }
+
+  #map path {
+    cursor: pointer;
+    transition: fill 0.2s;
+  }
+  
+  #popup input {
+    padding: 5px;
+    margin-top: 5px;
+  }
+
+
+.pin {
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -100%);
+  position: absolute;
+}
+
+#pinName {
+  border-radius: 10px;
+  margin-left: 5px;
+  margin-right: 5px;
+  width: 200px;
+  height: 20px;
+}
+
+#popup {
+  display:none; 
+  position:absolute; 
+  background: #fff;; 
+  padding:15px; 
+  border-radius:15px; 
+  border: 4px solid black;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+
+#popup h3 {
+  margin: 0;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+select.transport option[value=""] {
+  color: gray;  /* ubah warna teks placeholder */
+}
+
+/* Tombol close (X) */
+#closePopup {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: none;
+  border: none;
+  color: red;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#closePopup:hover {
+  color: darkred;
+}
+
+.pin-wrapper {
+  position: absolute; /* pin bisa diposisikan di peta */
+  transform: translate(-50%, -100%); /* biar titik pin pas */
+  z-index: 10;
+}
+
+.pin-wrapper.connecting {
+  filter: drop-shadow(0 0 8px yellow);
+}
+
+.pin-info {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);   
+  z-index: 30;
+  gap: 6px;
+  margin-top: 10px;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  overflow: hidden;
+  pointer-events: auto;
+  opacity: 1;                   
+}
+
+.pin-info.always-show {
+  display: flex;
+  align-items: center;
+  gap: 6px;                
+}
+
+
+.pin-info span {
+  margin: 0 4px;
+  display: flex;              
+  align-items: center;       
+  justify-content: center; 
+  padding: 6px 8px;    
+}
+
+.pin-info span + span {
+  border-left: 3px solid #0c0c0c; 
+}
+
+
+.pin-info svg {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  fill: #fa1212;
+}
+
+.pin-info svg:hover {
+  fill: red;
+}
+
+/* Nama kota */
+.pin-info span:first-child {
+  padding: 4px 8px;
+}
+
+/* Separator antar tombol */
+.connect-icon,
+.delete-icon {
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-left: 3px solid #000; /* garis pemisah */
+}
+
+/* Hover efek */
+.connect-icon:hover {
+  background: #f0f0f0;
+}
+
+
+
+.delete-icon:hover {
+  background: #ffeaea;
+}
+
+/* ==== Popup Connect Fix Horizontal Input + Select ==== */
+.popup-connect {
+  display: none;
+  position: absolute;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 15px;
+  padding: 12px 14px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 1000;
+  min-width: 260px;
+}
+
+/* judul & close */
+.popup-connect .popup-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  cursor: move;
+}
+
+.popup-connect .close-popup {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  color: red;
+  font-weight: bold;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* bungkus input + select dalam flex agar sejajar */
+.popup-connect .popup-input,
+.popup-connect .popup-select {
+  border: 2px solid #000;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.popup-connect .popup-input,
+.popup-connect .popup-select {
+  width: auto;
+}
+
+.popup-connect .popup-input-select-wrapper {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* tombol submit tetap di bawah */
+.popup-connect .popup-submit {
+  display: block;
+  margin: 0 auto;
+  margin-left: auto; 
+  margin-right: 10px; 
+  margin-top: 8px;
+  background: linear-gradient(135deg, #6c63ff, #4700d8);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.popup-connect .popup-submit:hover {
+  transform: scale(1.05);
+}
+
+.popup-connect .popup-input:focus,
+.popup-connect .popup-select:focus {
+  border-color: #6c63ff;
+}
+
+/* Hilangkan panah di input number untuk browser berbasis WebKit (Chrome, Edge, Safari, Opera) */
+.popup-connect input[type="number"]::-webkit-outer-spin-button,
+.popup-connect input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+.pin.connecting {
+  filter: drop-shadow(0 0 6px #00f); /* efek glow */
+}
+
+.connecting {
+  outline: 2px dashed orange;
+  border-radius: 50%;
+}
+
+/* SVG line layer */
+#svgConnectLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* hamburger */
+
+.hamburger {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+#hamburgerBtn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 2px solid #000;
+  border-radius: 8px;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* find route panel */
+#findRoutePanel {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 250px;
+  height: 350px;
+  border: 2px solid #000;
+  background: #b9ccf9;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.25),
+    inset 0 0 0.5px rgba(255,255,255,0.6);
+
+  color: #000;
+  padding: 18px 16px;
+  overflow-y: auto;
+  z-index: 1000;
+  cursor: move;
+
+  /* DEFAULT: HIDDEN */
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+
+/* PANEL MUNCUL SAAT HAMBURGER DIKLIK */
+#findRoutePanel.show {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#findRoutePanel h3 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+#findRoutePanel input[type="text"] {
+  width: 100%;                /* agar pas di dalam panel */
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;     /* penting! biar padding tidak nambah lebar */
+}
+
+#findRoutePanel input[type="text"]:focus {
+  border-color: #8a2be2;
+  box-shadow: 0 0 5px rgba(138, 43, 226, 0.3);
+}
+
+#searchRoute {
+  width: 100%;
+  padding: 8px;
+  background: #8c2ef1;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#searchRoute:hover:enabled {
+  transform: scale(1.02);
+  box-shadow: 0 2px 6px rgba(138, 43, 226, 0.3);
+}
+
+#searchRoute:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sort-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #444;
+}
+
+.sort-buttons {
+  display: flex;
+  gap: 18px; /* jarak antar tombol */
+}
+
+.sort-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-weight: 500;
+  padding-bottom: 3px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.sort-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: transparent;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.sort-btn.active {
+  color: #8c2ef1;
+  font-weight: 600;
+}
+
+.sort-btn.active::after {
+  background-color: #8c2ef1;
+}
+
+#sortBy:focus {
+  border-color: #8a2be2;
+}
+
+#routeResults {
+  margin-top: 15px;
+}
+

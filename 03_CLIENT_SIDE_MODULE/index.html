@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Peta Interaktif Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- hamburger menu -->
+<div id="hamburgerBtn">☰</div>
+
+  <div id="findRoutePanel">
+    <h3>Find Route</h3>
+    
+    <input type="text" id="routeFrom" placeholder="From">
+    <input type="text" id="routeTo" placeholder="To">
+
+    <button id="searchRoute" disabled>Search</button>
+
+    <div class="sort-container">
+      <span>Sort By</span>
+      <div class="sort-buttons">
+        <button class="sort-btn active" data-sort="duration">Fastest</button>
+        <button class="sort-btn" data-sort="cost">Cheapest</button>
+      </div>
+    </div>
+
+    <div id="routeResults"></div>
+  </div>
+
+  <div id="map-container">
+    
+  </div>
+
+  <div id="popup">
+    <h3>Tambahkan Lokasi</h3>
+    <input type="text" id="pinName" placeholder="Nama lokasi">
+    <button id="addPin"></button>
+    <button id="closePopup"></button>
+  </div>
+
+ <!-- Popup connect -->
+<div id="popupConnect" class="popup-connect">
+  <span class="close-popup">×</span>
+  <div class="popup-title">Connect</div>
+  <input type="number" placeholder="Enter distance (km)" class="popup-input">
+  <select class="popup-select">
+    <option value="train">Kereta</option>
+    <option value="bus">Bus</option>
+    <option value="airplane">Pesawat</option>
+  </select>
+  <button type="submit" class="popup-submit">Submit</button>
+</div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
